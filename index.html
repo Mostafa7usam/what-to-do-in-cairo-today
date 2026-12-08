@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What to do in Cairo today</title>
+<meta name="claude:search" content="A Cairo events guide that lists what is on today, this weekend and in the coming weeks, gathered from organizers' Instagram posts. Browse an agenda or a month calendar, filter by category, search, and open any event for its time, place, price and a link to the original Instagram post. Similar to a city what's-on listing or weekend guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday city guide, warm and quick to scan
+   IDEA a Cairo street listings board: sun-baked ochre band, skyline, then the day's programme
+   PICTURE the live agenda / month calendar itself, under a slim skyline band
+   COLOUR white ground, sun ochre band, ink brown-black, Nile blue accent; night is the same at dusk
+   TYPE Cairo 800 display + Cairo 400/600 text
+   LAYOUT band with title + today's count; sticky filter bar; agenda with big hanging dates, or month grid + day list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14100b);--ink:light-dark(#1c1408,#f6ecdc);--mute:light-dark(#6b5a43,#bfae94);--sun:light-dark(#f2a93b,#8a5512);--sun2:light-dark(#d98a1c,#6b400c);--nile:light-dark(#1d4ed8,#8fb0ff);--line:light-dark(#eadfcd,#2e2418);--card:light-dark(#fff7ea,#1d1710)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:var(--nile)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--nile);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-top:clamp(22px,4vw,44px);padding-bottom:clamp(70px,9vw,110px)}
+.top h1{font-weight:800;font-size:clamp(34px,5.4vw,52px);color:light-dark(#1c1408,#fff3df)}
+.top p{margin:6px 0 0;color:light-dark(#3d2a0e,#f3dcb8);font-size:17px;max-width:60ch}
+.now{text-align:right;color:light-dark(#1c1408,#fff3df)}
+.now b{display:block;font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1}
+.now span{font-size:15px;font-weight:600}
+.sky{position:absolute;left:0;right:0;bottom:0;height:clamp(60px,9vw,104px);width:100%}
+@media(max-width:600px){.top .wrap{grid-template-columns:1fr}.now{text-align:left;display:flex;align-items:baseline;gap:10px}.now b{display:inline}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>What to do in Cairo today</h1>
+      <p id="sub">Events, trips and retreats from the people behind Cairo's best Instagram accounts.</p>
+    </div>
+    <div class="now" aria-live="polite"><b id="nowN">0</b><span id="nowL">things on today</span></div>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="dome"><path d="M0 110V70h8v-6a22 22 0 0 1 44 0v6h8v40z"/><rect x="28" y="30" width="4" height="12"/></g>
+      <g id="min"><path d="M0 110V40l4-6V20l3-8 3 8v14l4 6v70z"/><rect x="-2" y="52" width="18" height="4"/></g>
+      <g id="blk"><rect width="70" height="60" y="50"/></g>
+    </defs>
+    <g fill="light-dark(#e09a30,#734610)" style="fill:var(--sun2);opacity:.55">
+      <use href="#blk" x="20" y="10"/><use href="#blk" x="180" y="0"/><use href="#blk" x="420" y="16"/><use href="#blk" x="700" y="6"/><use href="#blk" x="960" y="12"/><use href="#blk" x="1100" y="0"/>
+      <use href="#dome" x="300" y="8"/><use href="#min" x="560" y="-10"/><use href="#dome" x="860" y="4"/>
+    </g>
+    <g style="fill:light-dark(#3b2709,#0d0905)">
+      <use href="#min" x="96"/><use href="#dome" x="120"/><use href="#min" x="186"/>
+      <use href="#blk" x="250" y="22"/><rect x="335" y="64" width="90" height="46"/>
+      <path d="M520 110V24l6-10 6 10v86z"/><path d="M510 36h32l-4 12h-24z"/><rect x="524" y="4" width="4" height="12"/>
+      <use href="#dome" x="610" y="14"/><use href="#min" x="680" y="6"/><use href="#min" x="596" y="10"/>
+      <rect x="740" y="58" width="120" height="52"/><use href="#dome" x="900"/><use href="#min" x="880"/><use href="#min" x="966"/>
+      <rect x="1000" y="70" width="80" height="40"/><use href="#dome" x="1090" y="20"/><use href="#min" x="1160" y="12"/>
+    </g>
+    <rect y="104" width="1200" height="6" style="fill:var(--nile)"/>
+  </svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:0 14px;min-height:40px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.srch{flex:1 1 200px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:48px;background:var(--bg)}
+.srch input{border:0;background:none;width:100%;font-size:16px;outline:none;min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:light-dark(#1c1408,#14100b)}
+.chip[aria-pressed=true] i{background:light-dark(#1c1408,#14100b)}
+.free{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;min-height:44px;cursor:pointer}
+.free input{width:20px;height:20px;accent-color:var(--nile)}
+</style>
+<nav class="bar" aria-label="Filters">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="When">
+      <button id="r-today" data-r="today">Today</button>
+      <button id="r-tomorrow" data-r="tomorrow">Tomorrow</button>
+      <button id="r-weekend" data-r="weekend">This weekend</button>
+      <button id="r-week" data-r="week">Next 7 days</button>
+      <button id="r-all" data-r="all">Everything</button>
+    </div>
+    <div class="seg" role="group" aria-label="View">
+      <button id="v-agenda" data-v="agenda">Agenda</button>
+      <button id="v-month" data-v="month">Calendar</button>
+    </div>
+    <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search events, places, organizers" aria-label="Search events"></label>
+    <label class="free"><input id="fr" type="checkbox"> Free only</label>
+  </div>
+  <div class="wrap"><div class="chips" id="chips" role="group" aria-label="Categories"></div></div>
+</nav>
+
+<style>
+main{padding-block:24px 56px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:12px}
+.hd h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+.hd small{color:var(--mute);font-size:15px}
+.day{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 24px;border-top:2px solid var(--ink);padding-top:14px;margin-top:22px}
+.dl{position:sticky;top:132px;align-self:start}
+.dl b{display:block;font-size:44px;font-weight:800;line-height:1}
+.dl span{font-weight:700;color:var(--mute);font-size:15px}
+.dl em{display:inline-block;font-style:normal;background:var(--nile);color:var(--bg);border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin-top:6px}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 16px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 4px;cursor:pointer;border-radius:8px}
+.ev:hover{background:var(--card)}
+.tm{font-weight:700;font-size:15px;white-space:nowrap;color:var(--mute);padding-top:2px}
+.ti{font-weight:700;font-size:18px;line-height:1.25}
+.mt{grid-column:2;color:var(--mute);font-size:15px}
+.pl{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 30%,var(--bg));white-space:nowrap}
+.pl i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.fb{font-size:13px;font-weight:700;color:var(--nile);white-space:nowrap}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mute);margin-top:20px}
+.empty button{margin-top:12px;border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px;font-weight:700;cursor:pointer}
+@media(max-width:700px){.day{grid-template-columns:1fr}.dl{position:static;display:flex;gap:10px;align-items:baseline;margin-bottom:4px}.dl b{font-size:32px}.ev{grid-template-columns:72px minmax(0,1fr)}.ev .pl{grid-column:2;justify-self:start}}
+</style>
+<style>
+.mh{display:flex;align-items:center;gap:10px}
+.mh button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.mh button:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:8px}
+.wd{font-size:13px;font-weight:700;color:var(--mute);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wd.we,.cell.we{background:color-mix(in srgb,var(--sun) 12%,var(--bg))}
+.cell{min-height:118px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);text-align:left;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.cell.out{opacity:.35}
+.cell .n{font-weight:800;font-size:15px;display:flex;justify-content:space-between}
+.cell.td .n b{background:var(--nile);color:var(--bg);border-radius:6px;padding:0 6px}
+.cell.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.cell.past .p{opacity:.5}
+.p{display:block;border-radius:5px;padding:1px 6px;background:color-mix(in srgb,var(--c) 32%,var(--bg));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.more{color:var(--mute);font-weight:700}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.dlist{margin-top:28px}
+@media(max-width:760px){.cell{min-height:64px}.cell .p,.cell .more{display:none}.dots{display:flex}.wd{padding:6px 4px}}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(20 14 6/.55)}
+.dh{background:var(--c);padding:22px 24px 18px;color:light-dark(#1c1408,#14100b)}
+.dh h3{font-size:clamp(24px,4vw,30px);font-weight:800;margin-top:6px}
+.db{padding:18px 24px 24px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:16px}
+.row span{color:var(--mute);font-weight:600}
+.note{background:var(--card);border-radius:10px;padding:10px 12px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--bg);cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.55);font-size:22px;cursor:pointer;color:#1c1408}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:0}}
+</style>
+<dialog id="dlg" aria-labelledby="dT"><div style="position:relative"><button class="x" id="dx" aria-label="Close">×</button><div class="dh" id="dH"></div><div class="db" id="dB"></div></div></dialog>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute);font-size:15px}
+footer p{margin:4px 0;max-width:80ch}
+</style>
+<footer class="wrap">
+  <p><b style="color:var(--ink)">What to do in Cairo today</b> lists events, trips and retreats announced on Instagram by 210 Cairo organizers. Posts were collected on 7 December 2026.</p>
+  <p>Times, prices and bookings come from each organizer's post and can change. Open the post and check with the organizer before you go. Weekends here are Friday and Saturday.</p>
+</footer>
+
+<script>
+{
+const G={music:['Music','#e8578c'],stage:['Film, theatre & comedy','#9b6cf0'],social:['Social & parties','#f08a2c'],learn:['Workshops & classes','#e9c21f'],well:['Wellness & retreats','#3fb37a'],out:['Trips & outdoors','#25a7c2'],mkt:['Markets & culture','#d2682f'],misc:['Deadlines','#8c8c8c']};
+const IG='https://www.instagram.com/p/';
+// d start, e end (inclusive), ds specific dates, t time, n name, g group, h handle, o other organizer, w where, p price/booking, u post id, x note, f free
+const E=[
+{d:'2026-12-07',t:'4:30 PM',n:'Pere Portabella: Nocturno 29 + La Tempesta',g:'stage',h:'cimatheque',w:'Cimatheque, Downtown',p:'Free, register via bio link',u:'Dgo_Z3JgGmO',f:1,x:'Archive exhibition open 4 to 8 PM. Part of the Panorama of the European Film.'},
+{ds:['2026-12-07','2026-12-15'],t:'7:30 PM',n:'Intentional Conversations',g:'social',h:'intentionalconversationsegypt',w:'Announced on booking',p:'DM to register',u:'DgmlQiRtVVm'},
+{d:'2026-12-07',t:'Evening',n:'Solo Community Gathering',g:'social',h:'soloeventsegypt',w:'Tree Trunk, Korba & Zayed',p:'Book on Passboard',u:'DgnnAI1MtK2',x:'Come on your own; games and conversation.'},
+{d:'2026-12-08',t:'4:30 PM',n:'Pere Portabella: Warsaw Bridge',g:'stage',h:'cimatheque',w:'Cimatheque, Downtown',p:'Free, register via bio link',u:'Dgo_Z3JgGmO',f:1,x:'Archive exhibition open 4 to 8 PM.'},
+{d:'2026-12-08',t:'7 PM',n:'AUC Rock Ensemble Concert',g:'music',h:'auccenterforthearts',w:'Malak Gabr Arts Theater, AUC New Cairo',p:'Free, first come first served',u:'DgWy9VkhXyQ',f:1},
+{ds:['2026-12-08','2026-12-15','2026-12-22','2026-12-29'],t:'Tuesdays',n:'Socratic exercises: can we joke about anything?',g:'learn',h:'beytel7ayah',w:'Beit El Hayah, Maadi',p:'Register via bio link',u:'DgNl1y4D9kH',x:'Four weekly sessions in Arabic.'},
+{d:'2026-12-09',t:'8 PM',n:'Magnificat: Songs for Mary',g:'music',h:'auccenterforthearts',w:'Ewart Memorial Hall, AUC Tahrir',p:'Free',u:'DgEu8IXh_h4',f:1,x:'Cairo Choral Society.'},
+{d:'2026-12-09',t:'Evening',n:'Pajama Movie Night: Home Alone 2',g:'social',h:'soloeventsegypt',w:'Korba & Zayed',p:'DM to book',u:'DgnjnhjiPfQ'},
+{d:'2026-12-10',t:'8 PM',n:'Ghurnata Swing Night',g:'learn',h:'swingdancingegypt',w:'Ghurnata, Heliopolis',p:'DM or bio link',u:'DgpD1jeoZI_',x:'No partner or experience needed.'},
+{d:'2026-12-10',t:'8 PM',n:'Omnia Soliman in concert',g:'music',h:'elsawyculturewheel',w:'El Sawy Culturewheel, Zamalek (Wisdom Hall)',p:'Sakia website or box office',u:'DgnD2H-sM0C'},
+{d:'2026-12-10',e:'2026-12-12',t:'Evenings',n:'Law Benheb, an Othello musical',g:'stage',h:'tazkartievents',w:'El-Hanager Theatre, Cairo Opera House',p:'Tazkarti, 15355',u:'DgnJDnsgguK'},
+{d:'2026-12-10',e:'2026-12-12',t:'3 days',n:'Immersive experience with Lulu\'s Kitchen',g:'well',h:'ardi_dahshur',w:'Ardi, Dahshur',p:'Register via bio link',u:'DgZzsVfosHH'},
+{d:'2026-12-10',e:'2026-12-12',t:'3 days',n:'Minya trip',g:'out',h:'burullustravels',w:'El Minya',p:'DM to book',u:'DgdkEvtgnP6'},
+{d:'2026-12-11',t:'7 PM',n:'Movie night: The Grand Budapest Hotel',g:'stage',h:'theenglishmovieclub',w:'Announced on booking',p:'Tribbel app',u:'DgaYTZVtQZN'},
+{d:'2026-12-11',t:'Day tour',n:'City of the Dead tour',g:'out',h:'qahrawya',w:'City of the Dead',p:'Bio link; 10–15% off for 2+ people',u:'DgcV_l7F2XJ',x:'Includes a home-cooked Egyptian meal.'},
+{d:'2026-12-11',t:'Day walk',n:'Sultan Hassan & Ibn Tulun walk',g:'out',h:'escape.egypt',w:'Old Cairo',p:'Comment on the post to book',u:'DgimnPFCtz5',x:'Ibn Tulun, Gayer-Anderson, Al-Rifai and Sultan Hassan.'},
+{ds:['2026-12-11','2026-12-26'],t:'4–6 PM',n:'Christmas painting afternoon',g:'learn',h:'narmerpalette_artexperience',w:'Valu Café, District 5',p:'DM to reserve; adults only',u:'Dgcdijrgg80'},
+{d:'2026-12-11',t:'11 AM–3 PM',n:'Indian Evening cooking class',g:'learn',h:'thecookingschooleg',w:'The Cooking School',p:'Book on website',u:'DgkVmBwRhkm'},
+{d:'2026-12-11',t:'Time TBA',n:'Pottery workshop',g:'learn',h:'d.a.r.b.15',w:'Darb15, Maadi',p:'DM to book',u:'Dghd8HAsBMi'},
+{d:'2026-12-11',e:'2026-12-12',t:'Race days',n:'Marakez Pyramids Half Marathon',g:'out',h:'pyramidshalfmarathon',w:'Pyramids, Giza',p:'Registered runners',u:'Dgm5U9dkY9z',x:'5K on Friday; 10K and 21K on Saturday.'},
+{d:'2026-12-11',e:'2026-12-12',t:'10 AM–7 PM',n:'Santa\'s Last Call Christmas Bazaar',g:'mkt',h:'csa_reviving_community',w:'CSA, Maadi',p:'Free entry',u:'DgFQbYIMOx5',f:1},
+{ds:['2026-12-11','2026-12-18','2026-12-25'],t:'5:30 PM',n:'Fritrail fun run',g:'out',h:'wadiibex',w:'Wadi Degla, Zahraa Maadi entrance',p:'Free, no registration',u:'DgGBcCGh0yw',f:1,x:'Groups for all levels and speeds.'},
+{ds:['2026-12-12','2026-12-19','2026-12-26'],t:'6:30 AM',n:'SatuTrail fun run',g:'out',h:'wadiibex',w:'Wadi Degla, Zahraa Maadi entrance',p:'Free, no registration',u:'DgNX0p1Baew',f:1,x:'Groups for all levels and speeds.'},
+{d:'2026-12-12',t:'2–8 PM',n:'Afro Rooftop Party',g:'social',h:'theupstairsclub',w:'Rooftop in Tagamoa, New Cairo (sent on confirmation)',p:'DM to book; limited spots',u:'DgiIgg_K-ol'},
+{d:'2026-12-12',t:'1–8 PM',n:'hina\'s Winter Social',g:'social',h:'hina.thespace',w:'hina, Cairo',p:'Comment "hina" on the post for the RSVP link',u:'DgZxT9eMXMO',x:'Art corner, music, games corner, pizza vs shawerma.'},
+{d:'2026-12-12',t:'10 AM–6 PM',n:'FOAM Christmas Market',g:'mkt',h:'foam.brunchandbrews',w:'FOAM garden',p:'Free entry',u:'Dgm7vWSCPOq',f:1},
+{d:'2026-12-12',t:'9 AM–12 PM',n:'Maadi Tree Walk',g:'out',h:'daymajourneys',w:'Maadi',p:'Bio link or DM',u:'DgSa0qADIVo'},
+{d:'2026-12-12',t:'Day tour',n:'Wrapped in Silk tour',g:'out',h:'qahrawya',w:'Harraniya & Badrashin',p:'Bio link',u:'Dgm8d4bl7PO',x:'Looms, handmade silk and local artisans.'},
+{d:'2026-12-12',t:'Day walk',n:'Citadel walk',g:'out',h:'escape.egypt',w:'Salah El-Din Citadel',p:'Comment on the post to book',u:'DglLh9HCyV1'},
+{d:'2026-12-12',t:'Time TBA',n:'Talk and soft opening of the restored wing',g:'mkt',h:'bayt_yakan',w:'Bayt Yakan, Darb al-Ahmar',p:'See post',u:'DgjgWufpfi-'},
+{d:'2026-12-12',t:'12–5 PM',n:'All the Wonders of Nature family day',g:'mkt',h:'middle_earth_me',w:'Middle Earth at The VIE',p:'WhatsApp 010 5588 0092',u:'Dgku_WeoKnY'},
+{ds:['2026-12-12','2026-12-18'],t:'Day',n:'Farmers\' Finds farm day',g:'mkt',h:'hazelfarm_',w:'Hazel Farm',p:'DM or Kidzapp',u:'DghgbrzFxZB',x:'Tractor rides, veggie picking, farm breakfast and lunch.'},
+{d:'2026-12-12',t:'10 AM–6 PM',n:'Osana Christmas Bazaar',g:'mkt',h:'osanafamilywellness',w:'Soleil Nursery, Street 250, Maadi',p:'Free entry',u:'DgkttidxZRG',f:1,x:'Moved: not at Osana.'},
+{d:'2026-12-12',t:'1–2:30 PM',n:'Alchemy of Beauty, women\'s yoga workshop',g:'well',h:'mini_osana',w:'mini Osana, Maadi',p:'700 EGP; 2 for 1,200 EGP',u:'DgVHPh5tT3a'},
+{d:'2026-12-12',t:'2 PM',n:'Inversions & Arm-Balances workshop',g:'well',h:'ourearthspace',w:'Earth Space, Mountain View Hyde Park',p:'DM to reserve',u:'DgkqNEEBUJf'},
+{d:'2026-12-12',t:'8 PM',n:'Meet Your Inner Child, Yoga Nidra',g:'well',h:'pi.yoga_studio',w:'Pi Yoga Studio, Katameya',p:'750 EGP early bird',u:'DgVlj2IFb4l'},
+{d:'2026-12-12',t:'7 PM',n:'Cold December singles mixer',g:'social',h:'auraspace.art',w:'Aura Space, Maadi',p:'Payment link in bio',u:'DgcqQzZI3d5'},
+{d:'2026-12-12',t:'10 AM–4 PM',n:'Screenwriting workshop with Dina Naguib',g:'learn',h:'placedesartsegypt',w:'Place des Arts',p:'DM to book',u:'DgX7knJNSL2'},
+{d:'2026-12-12',t:'Night',n:'Chiati & Nüme × Atsou release party',g:'social',o:'SceneNoise',w:'The Rec Room, Cairo',p:'Check date with venue',u:'DgpZ8k4iuN-',x:'The post says "Thursday, December 12th", but 12 Dec is a Saturday.'},
+{d:'2026-12-13',t:'Day',n:'Blue Hole cleanup day',g:'out',h:'rsnpsorg',w:'Blue Hole, Dahab',p:'Free; bring water and a hat',u:'Dgc7wRHsOyn',f:1},
+{d:'2026-12-13',t:'7 PM',n:'The Dating Clinic games night',g:'social',h:'auraspace.art',w:'Aura Space, Maadi (Degla Square)',p:'Comment "CLINIC" or DM',u:'DgkThGAKAQo'},
+{d:'2026-12-13',t:'7 PM',n:'Deep-talk night',g:'social',o:'The Hub Solo Events',w:'The Hub, New Cairo',p:'450 EGP',u:'DgSU69jDb0S'},
+{ds:['2026-12-14','2026-12-21','2026-12-28'],t:'Mondays',n:'Letters of December: A Year in Ink',g:'learn',h:'_readingafterwork',w:'Arkan Plaza, Zayed and more',p:'Bio link',u:'Dgm9i21MmRe',x:'Books, handwritten letters and warm drinks, with The Writers Cult.'},
+{ds:['2026-12-15','2026-12-16','2026-12-17','2026-12-21','2026-12-23','2026-12-24'],t:'7–10 PM',n:'Physicality & Scene Work for Improvisers',g:'learn',o:'The Platform',w:'The Platform, The GrEEK Campus',p:'Bio link',u:'DgVtgNaouTs',x:'Six-session workshop led by Ali Abdelkawi.'},
+{d:'2026-12-16',t:'7:30–9:30 PM',n:'Ousso: live guitar and visuals',g:'music',h:'d.a.r.b.15',w:'Darb15, Maadi',p:'Book a ticket',u:'DgmyzJKsfzS'},
+{d:'2026-12-16',e:'2026-12-19',t:'Wed–Thu 6–10 PM; Fri–Sat 1–9 PM',n:'Cairo Art Book Fair',g:'mkt',h:'cairoartbookfair',w:'Citadel Plaza',p:'Tickets Marché',u:'Dgm9J3rOawY',x:'Fifth edition, with talks and workshops.'},
+{d:'2026-12-17',t:'Evening',n:'Mostafa Hussein sing-along night',g:'music',h:'roomartspaceofficial',w:'Room Art Space',p:'300 EGP + minimum order',u:'DgpGXM-NjVy'},
+{d:'2026-12-17',e:'2026-12-19',t:'3 days',n:'Gouna trip',g:'out',h:'soloeventsegypt',w:'El Gouna',p:'16,000 EGP; DM to book',u:'DgnJ0eUiDvi'},
+{d:'2026-12-18',t:'6–9:20 AM',n:'Classic Birding',g:'out',h:'daymajourneys',w:'Cairo',p:'Bio link or DM',u:'DgSa0qADIVo'},
+{d:'2026-12-18',t:'12:30 PM',n:'Photowalk with Kareem Magdy',g:'learn',h:'d.a.r.b.15',w:'Bab Zuweila, Al Darb Al Ahmar',p:'DM to book',u:'DgnV2DNjRKC'},
+{d:'2026-12-18',t:'2–5 PM',n:'Christmas wooden decorations workshop',g:'learn',h:'d.a.r.b.15',w:'Darb15, Maadi',p:'Book via post',u:'Dgnjhk7DW7-'},
+{d:'2026-12-19',t:'10 AM–8 PM',n:'Cairo Flea Market: Christmas Edition',g:'mkt',h:'cairofleamarket',w:'Ghurnata Community Space, Heliopolis',p:'Free entry',u:'DgUYRU8jhFP',f:1,x:'200+ exhibitors.'},
+{d:'2026-12-19',t:'Day',n:'Wellness day: garden yoga, brunch, sound bath',g:'well',h:'ourearthspace',w:'Earth Space, Mountain View Hyde Park',p:'DM to book',u:'DghbEyTgGOK'},
+{d:'2026-12-19',t:'7:30 PM',n:'Fayrouz Tunes',g:'music',h:'roomartspaceofficial',w:'Room Art Space, Garden City',p:'400 EGP + minimum order',u:'DgkRjwvtE-3'},
+{d:'2026-12-19',e:'2026-12-20',t:'2 days',n:'Jackie\'s 10 Years: Bachata & Urban Kizz workshops',g:'learn',h:'jackies_dahab',w:'Jackie\'s, Dahab',p:'Details to come',u:'Dgi504txCb0'},
+{d:'2026-12-20',t:'7:30 PM',n:'Mariam Talaat in concert',g:'music',h:'elsawyculturewheel',w:'El Sawy Culturewheel, River Hall',p:'Bio link or box office',u:'DgntoawsXlb'},
+{d:'2026-12-22',t:'Departs',n:'Lebanon Christmas trip',g:'out',h:'paradisegypt',w:'Lebanon',p:'DM to book',u:'DgabwLpxWef'},
+{d:'2026-12-24',t:'Departs',n:'Siwa Christmas trip',g:'out',h:'paradisegypt',w:'Siwa',p:'DM; booking closes 10 Dec',u:'Dgm90raod5K'},
+{d:'2026-12-24',e:'2026-12-28',t:'5 days',n:'Luxor & Aswan trip',g:'out',h:'paradisegypt',w:'Luxor & Aswan',p:'DM; few spots left',u:'DgXjU5RItgz'},
+{d:'2026-12-24',e:'2026-12-27',t:'4 days',n:'Siwa winter break (fly from Cairo)',g:'out',h:'chillout.egypt',w:'Siwa',p:'DM with your date',u:'DgSx2iBkbY6'},
+{d:'2026-12-24',e:'2026-12-27',t:'4 days',n:'Al Tarfa Desert Lodge, Dakhla',g:'well',h:'chillout.egypt',w:'Dakhla Oasis',p:'DM with your date',u:'DgX7xCyxopU'},
+{d:'2026-12-25',t:'8:30 PM',n:'The Giggles Christmas stand-up',g:'stage',o:'The Giggles',w:'Room Art Space',p:'Tickets via post',u:'Dgc2wjYNbLb'},
+{d:'2026-12-26',t:'1:45–5 PM',n:'Sunset Birding',g:'out',h:'daymajourneys',w:'Cairo',p:'Bio link or DM',u:'DgSa0qADIVo'},
+{d:'2026-12-26',t:'11 AM–4 PM',n:'Slower Step workshop',g:'learn',h:'dawar.arts',w:'Dawar for Arts, Downtown',p:'Bio link',u:'DgkOEP3ohtv'},
+{d:'2026-12-26',e:'2026-12-29',t:'Evenings',n:'Zuzu\'s Birthday, immersive theatre',g:'stage',h:'stage_left_prod',w:'The Factory, Townhouse, Downtown',p:'Bio link; 26th sold out',u:'DgdEMO8K_zK'},
+{d:'2026-12-26',e:'2027-01-01',t:'7 days',n:'Lebanon trip',g:'out',h:'nu.ventures',w:'Lebanon',p:'DM to book',u:'DgFZVHatcP4'},
+{d:'2026-12-27',t:'Departs',n:'Vietnam trip',g:'out',h:'paradisegypt',w:'Vietnam',p:'DM to book',u:'DgabwLpxWef'},
+{d:'2026-12-28',t:'Departs',n:'Lebanon New Year\'s trip',g:'out',h:'paradisegypt',w:'Lebanon',p:'DM to book',u:'DgabwLpxWef'},
+{d:'2026-12-29',e:'2027-01-02',t:'5 days',n:'Recap Festival + Table of Friends dinners',g:'social',h:'coolcat_experience',w:'El Gouna',p:'RSVP via bio link',u:'Dgh7WexEaEL',x:'Cooking class 29 Dec, Red Sea dinner 30 Dec, Pharaohs gala 31 Dec.'},
+{d:'2026-12-29',e:'2027-01-01',t:'4 days',n:'Siwa New Year break (fly from Cairo)',g:'out',h:'chillout.egypt',w:'Siwa',p:'DM with your date',u:'DgSx2iBkbY6'},
+{d:'2026-12-29',e:'2027-01-04',t:'7 days',n:'New Year trip to Turkey',g:'out',h:'rahalaegypt',w:'Istanbul, Bursa, Sapanca',p:'DM; max 17 people',u:'DgIXG_VoD-N'},
+{d:'2026-12-30',e:'2027-01-02',t:'4 days',n:'New Year\'s hike in St Catherine',g:'out',h:'escape.egypt',w:'St Catherine',p:'Comment on the post to book',u:'Dga0UJyiKAk'},
+{d:'2026-12-30',e:'2027-01-02',t:'4 days',n:'New Year\'s Eve in Siwa',g:'out',h:'thedesertfoxegypt',w:'Siwa',p:'From 16,500 EGP by bus',u:'DgkvHZciG7-',x:'By plane from 35,000 EGP. Also Fayoum (31 Dec–1 Jan) from 5,500 EGP.'},
+{d:'2026-12-30',e:'2027-01-02',t:'4 days',n:'New Year\'s in Nubia',g:'out',h:'paradisegypt',w:'Nubia, Aswan',p:'DM; booking closes 10 Dec',u:'DgkSk0_tJ56'},
+{d:'2026-12-30',e:'2027-01-03',t:'5 days',n:'New Year overland trip in Oman',g:'out',h:'janoob.expeditions',w:'Oman',p:'Register via bio link',u:'Dgc80GAIGhe'},
+{d:'2026-12-31',e:'2027-01-02',t:'3 days',n:'New Year\'s: White Desert, Wadi Esla or Mt Moussa',g:'out',h:'trekklers',w:'Western Desert / Sinai',p:'DM to book',u:'DgIqZsRjX3I'},
+{d:'2026-12-31',e:'2027-01-02',t:'3 days',n:'New Year\'s Eve in the Black & White Desert',g:'out',h:'thedesertfoxegypt',w:'Western Desert',p:'From 9,500 EGP',u:'DgkvHZciG7-'},
+{d:'2026-12-31',t:'3 days around NYE',n:'New Year\'s beach camping in Ras Mohamed',g:'out',h:'theroamates',w:'Ras Mohamed',p:'Bio link or DM; group discount until 10 Dec',u:'DgfTueOiOY1',x:'Yacht trip to White Island, snorkelling, NYE party.'},
+{d:'2026-12-31',t:'6 PM–3 AM',n:'New Year\'s Eve at Wadi Camp',g:'social',o:'Wadi Camp',w:'Wadi Degla',p:'950 EGP; +20 101 999 0691',u:'DgnaZyLiEbQ',x:'Fire shows, tanoura, dinner, DJ and fireworks.'},
+{d:'2026-12-31',t:'Night',n:'Ahmed Saad, Bosy & Lege-Cy',g:'music',h:'tazkartievents',w:'30 June Stadium',p:'Tazkarti, 15355',u:'Dgm0-pPAgf_'},
+{d:'2027-01-01',t:'Night',n:'PlayHaus × somewhere… with Voigtmann',g:'social',o:'SceneNoise',w:'The Basement, Somabay',p:'See post',u:'DgnQS6YG4iL'},
+{d:'2027-01-07',t:'Deadline',n:'Zawya Shorts 11: film submissions close',g:'misc',h:'zawyacinema',w:'Online form',p:'Free',u:'DgnVPgyI1wL',f:1,x:'Festival in March 2027.'},
+{d:'2027-01-07',e:'2027-01-10',t:'4 days',n:'The Art of Being Here, women-only retreat',g:'well',h:'unleashretreats',w:'Lac Moeris, Fayoum',p:'From 16,900 EGP',u:'Dgo2WqgsMAd',x:'Psychologist-led sessions, pottery, horse riding, boat journey.'},
+{d:'2027-01-07',e:'2027-01-10',t:'4 days',n:'Siwa winter break (fly from Cairo)',g:'out',h:'chillout.egypt',w:'Siwa',p:'DM with your date',u:'DgSx2iBkbY6'},
+{d:'2027-01-20',e:'2027-01-23',t:'4 days',n:'Art & Healing Nile Dahabeya Retreat',g:'well',h:'artcafeegypt',w:'Aswan to Luxor',p:'DM to reserve a cabin',u:'DgaEMEThOAa',x:'Guest artist Hossam Dirar.'},
+{d:'2027-01-21',e:'2027-01-24',t:'4 days',n:'The Deep Reset yoga retreat',g:'well',o:'Nun Center × Visuals by Nour',w:'Basata Eco-Lodge, Nuweiba',p:'Bio link',u:'DgVaxglIHc6',x:'All levels; under the first full moon of 2027.'},
+{d:'2027-01-28',e:'2027-01-31',t:'4 days',n:'Al Tarfa Desert Lodge, Dakhla',g:'well',h:'chillout.egypt',w:'Dakhla Oasis',p:'DM with your date',u:'DgX7xCyxopU'},
+{d:'2027-02-02',e:'2027-02-09',t:'6–8 days',n:'Earth architecture workshop with Bedouin women',g:'well',h:'closetoearth_',w:'Habiba Organic Farm, Nuweiba',p:'€520–610; apply by 31 Dec',u:'DgnQIVtCATZ'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const K=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt=d=>WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()].slice(0,3);
+E.forEach((e,i)=>{e.i=i;let days=[];if(e.ds)days=e.ds.slice();else{let a=P(e.d),b=P(e.e||e.d);for(let x=a;x<=b;x=add(x,1))days.push(K(x))}e.days=days;e.hay=(e.n+' '+(e.h||'')+' '+(e.o||'')+' '+e.w+' '+(e.x||'')+' '+G[e.g][0]).toLowerCase()});
+const today=new Date();today.setHours(0,0,0,0);const TK=K(today);
+const last=E.reduce((m,e)=>e.days.at(-1)>m?e.days.at(-1):m,TK);
+const S={r:'today',v:'agenda',g:new Set(),q:'',f:false,m:new Date(today.getFullYear(),today.getMonth(),1),sel:TK};
+try{const s=JSON.parse(localStorage.getItem('cairo-today')||'{}');if(s.g)S.g=new Set(s.g.filter(x=>G[x]));if(s.f)S.f=true}catch(_){}
+const save=()=>{try{localStorage.setItem('cairo-today',JSON.stringify({g:[...S.g],f:S.f}))}catch(_){}};
+const ok=e=>(!S.g.size||S.g.has(e.g))&&(!S.f||e.f)&&(!S.q||e.hay.includes(S.q));
+const on=k=>E.filter(e=>e.days.includes(k)&&ok(e));
+function range(){let a=today,b=today;
+  if(S.r==='tomorrow'){a=b=add(today,1)}
+  else if(S.r==='weekend'){const w=today.getDay();a=w===5||w===6?today:add(today,(5-w+7)%7);b=add(today,(6-w+7)%7)}
+  else if(S.r==='week'){b=add(today,6)}
+  else if(S.r==='all'){b=P(last)}
+  return[a,b]}
+const label={today:'Today',tomorrow:'Tomorrow',weekend:'This weekend',week:'Next 7 days',all:'Everything coming up'};
+const pill=e=>`<span class="pl" style="--c:${G[e.g][1]}"><i></i>${esc(G[e.g][0])}</span>`;
+const row=(e,k)=>{const multi=e.days.length>1&&!e.ds;const t=multi?(k===e.days[0]?e.t:'Until '+fmt(P(e.days.at(-1)))):e.t;
+  return `<button class="ev" data-i="${e.i}"><span class="tm">${esc(t)}</span><span class="ti">${esc(e.n)}</span>${pill(e)}<span class="mt">${esc(e.w)}${e.f?' · <span class="fb">Free</span>':''}</span></button>`};
+function chips(){const n={};E.forEach(e=>{if(e.days.some(d=>d>=TK))n[e.g]=(n[e.g]||0)+1});
+  $('#chips').innerHTML=`<button class="chip" data-g="" style="--c:var(--ink)" aria-pressed="${!S.g.size}">All</button>`+Object.entries(G).filter(([k])=>n[k]).map(([k,[l,c]])=>`<button class="chip" data-g="${k}" style="--c:${c}" aria-pressed="${S.g.has(k)}"><i></i>${esc(l)} <span style="opacity:.7">${n[k]}</span></button>`).join('')}
+function agenda(){const[a,b]=range();let html='',shown=new Set(),total=0;
+  for(let x=a;x<=b;x=add(x,1)){const k=K(x);let list=on(k).filter(e=>S.r==='all'||S.r==='week'?!shown.has(e.i):true);
+    list.forEach(e=>shown.add(e.i));if(!list.length)continue;total+=list.length;
+    list.sort((p,q)=>(p.days.length>1)-(q.days.length>1));
+    html+=`<section class="day"><div class="dl"><b>${x.getDate()}</b><span>${WD[x.getDay()]} · ${MO[x.getMonth()].slice(0,3)}</span>${k===TK?'<br><em>Today</em>':''}</div><div>${list.map(e=>row(e,k)).join('')}</div></section>`}
+  const span=a.getTime()===b.getTime()?fmt(a):fmt(a)+' – '+fmt(b);
+  $('#main').innerHTML=`<div class="hd"><h2>${label[S.r]}</h2><small>${span} · ${total} ${total===1?'listing':'listings'}</small></div>`+(html||`<div class="empty"><p>Nothing matches ${S.r==='today'?'today':'in this range'}${S.q||S.g.size||S.f?' with these filters':''}.</p><button data-jump="${S.r==='all'?'clear':'all'}">${S.r==='all'?'Clear filters':'Show everything coming up'}</button></div>`)}
+function month(){const y=S.m.getFullYear(),m=S.m.getMonth(),first=new Date(y,m,1),start=add(first,-first.getDay());
+  const minM=new Date(today.getFullYear(),today.getMonth(),1),maxM=new Date(P(last).getFullYear(),P(last).getMonth(),1);
+  const wide=matchMedia('(min-width:761px)').matches;let cells='';
+  for(let i=0;i<42;i++){const x=add(start,i),k=K(x);if(i>=35&&x.getMonth()!==m)break;const list=on(k),we=x.getDay()>=5;
+    cells+=`<button class="cell${x.getMonth()!==m?' out':''}${we?' we':''}${k===TK?' td':''}${k===S.sel?' sel':''}${k<TK?' past':''}" data-k="${k}" aria-label="${fmt(x)}, ${list.length} listings"><span class="n"><b>${x.getDate()}</b>${list.length?`<span style="color:var(--mute)">${list.length}</span>`:''}</span>${list.slice(0,3).map(e=>`<span class="p" style="--c:${G[e.g][1]}">${esc(e.n)}</span>`).join('')}${list.length>3?`<span class="more">+${list.length-3} more</span>`:''}<span class="dots">${list.slice(0,8).map(e=>`<i style="--c:${G[e.g][1]}"></i>`).join('')}</span></button>`}
+  const sd=P(S.sel),dl=on(S.sel);
+  $('#main').innerHTML=`<div class="hd"><div class="mh"><button id="pm" aria-label="Previous month" ${S.m<=minM?'disabled':''}>‹</button><h2>${MO[m]} ${y}</h2><button id="nm" aria-label="Next month" ${S.m>=maxM?'disabled':''}>›</button></div><small>Fri & Sat shaded as the weekend</small></div><div class="grid">${WD.map((w,i)=>`<div class="wd${i>=5?' we':''}">${w}</div>`).join('')}${cells}</div><section class="day dlist"><div class="dl"><b>${sd.getDate()}</b><span>${WD[sd.getDay()]} · ${MO[sd.getMonth()].slice(0,3)}</span>${S.sel===TK?'<br><em>Today</em>':''}</div><div>${dl.length?dl.map(e=>row(e,S.sel)).join(''):'<p style="color:var(--mute);margin:8px 0">Nothing listed on this day. Pick another date.</p>'}</div></section>`}
+function render(){document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',S.v==='agenda'&&b.dataset.r===S.r));
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v));
+  $('#fr').checked=S.f;chips();(S.v==='agenda'?agenda:month)();
+  const n=on(TK).length;$('#nowN').textContent=n;$('#nowL').textContent=(n===1?'thing':'things')+' on today, '+fmt(today)}
+function gcal(e){const a=e.days[0].replace(/-/g,''),b=K(add(P(e.days.at(-1)),1)).replace(/-/g,'');
+  const u=new URL('https://calendar.google.com/calendar/render');u.searchParams.set('action','TEMPLATE');u.searchParams.set('text',e.n);u.searchParams.set('dates',e.ds?a+'/'+K(add(P(e.days[0]),1)).replace(/-/g,''):a+'/'+b);u.searchParams.set('location',e.w);u.searchParams.set('details',`${e.t}. ${e.p}.${e.x?' '+e.x:''}\n${IG}${e.u}/`);return u.href}
+function open(i){const e=E[i],c=G[e.g][1];const dlg=$('#dlg');dlg.style.setProperty('--c',c);
+  const when=e.ds?e.ds.map(d=>fmt(P(d))).join(', '):e.days.length>1?fmt(P(e.days[0]))+' – '+fmt(P(e.days.at(-1))):fmt(P(e.days[0]));
+  const org=e.h?`<a href="https://www.instagram.com/${esc(e.h)}/" target="_blank" rel="noopener">@${esc(e.h)}</a>`:esc(e.o);
+  $('#dH').innerHTML=`<span class="pl" style="background:rgb(255 255 255/.6)"><i style="background:#1c1408"></i>${esc(G[e.g][0])}</span><h3 id="dT">${esc(e.n)}</h3>`;
+  $('#dB').innerHTML=`<div class="row"><span>When</span><div><b>${esc(when)}</b><br>${esc(e.t)}</div></div><div class="row"><span>Where</span><div>${esc(e.w)}</div></div><div class="row"><span>Price / booking</span><div>${esc(e.p)}${e.f?' <span class="fb">· Free</span>':''}</div></div><div class="row"><span>Organizer</span><div>${org}</div></div>${e.x?`<div class="note">${esc(e.x)}</div>`:''}<div class="acts"><a class="btn pri" href="${IG}${esc(e.u)}/" target="_blank" rel="noopener">Open Instagram post ↗</a><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="btn" id="cp">Copy link</button></div>`;
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(IG+e.u+'/');$('#cp').textContent='Copied'}catch(_){$('#cp').textContent=IG+e.u+'/'}};
+  dlg.showModal()}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,[data-k]');if(!t)return;
+  if(t.dataset.r){S.r=t.dataset.r;S.v='agenda';history.replaceState(null,'','#'+S.r);render()}
+  else if(t.dataset.v){S.v=t.dataset.v;history.replaceState(null,'','#'+(S.v==='month'?'calendar':S.r));render()}
+  else if(t.dataset.g!==undefined){const g=t.dataset.g;if(!g)S.g.clear();else S.g.has(g)?S.g.delete(g):S.g.add(g);save();render()}
+  else if(t.dataset.k){S.sel=t.dataset.k;render();$('.dlist')?.scrollIntoView({block:'nearest'})}
+  else if(t.dataset.i){open(+t.dataset.i)}
+  else if(t.id==='pm'){S.m=new Date(S.m.getFullYear(),S.m.getMonth()-1,1);render()}
+  else if(t.id==='nm'){S.m=new Date(S.m.getFullYear(),S.m.getMonth()+1,1);render()}
+  else if(t.dataset.jump){if(t.dataset.jump==='clear'){S.g.clear();S.q='';S.f=false;$('#q').value='';save()}else S.r='all';render()}
+  else if(t.id==='dx'){$('#dlg').close()}});
+$('#dlg').addEventListener('click',ev=>{if(ev.target===ev.currentTarget)ev.currentTarget.close()});
+$('#q').addEventListener('input',ev=>{S.q=ev.target.value.trim().toLowerCase();render()});
+$('#fr').addEventListener('change',ev=>{S.f=ev.target.checked;save();render()});
+const mq=matchMedia('(min-width:761px)');mq.addEventListener('change',()=>S.v==='month'&&render());
+const fromHash=()=>{const h=location.hash.slice(1);if(h==='calendar')S.v='month';else if(label[h]){S.r=h;S.v='agenda'}};
+addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();
+if(S.r==='today'&&!location.hash&&!on(TK).length)S.r='week';
+render();
+}
+</script>
+</body>
+</html>
