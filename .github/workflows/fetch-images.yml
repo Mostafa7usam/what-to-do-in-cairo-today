@@ -1,0 +1,59 @@
+name: Fetch event images
+
+# Instagram image links expire after a few days, so this workflow downloads
+# each post's picture once, resizes it and saves it in img/<shortcode>.jpg.
+# It runs whenever images.json changes, or by hand from the Actions tab.
+
+on:
+  push:
+    branches: [main]
+    paths: [images.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and resize images
+        run: |
+          pip install --quiet pillow requests
+          python - <<'EOF'
+          import io, json, os, requests
+          from PIL import Image
+          os.makedirs("img", exist_ok=True)
+          urls = json.load(open("images.json"))
+          ok, failed = 0, []
+          for code, url in urls.items():
+              out = f"img/{code}.jpg"
+              if os.path.exists(out):
+                  continue
+              try:
+                  r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+                  r.raise_for_status()
+                  im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                  im.thumbnail((720, 900))
+                  im.save(out, "JPEG", quality=78, optimize=True, progressive=True)
+                  ok += 1
+              except Exception as e:
+                  failed.append(f"{code}: {e}")
+          print(f"saved {ok}, failed {len(failed)}")
+          for f in failed:
+              print("  ", f)
+          EOF
+
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet || git commit -m "Save event images from Instagram"
+          git push
