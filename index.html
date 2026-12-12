@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What to do in Cairo today</title>
-<meta name="claude:search" content="A Cairo events guide that lists what is on today, this weekend and in the coming weeks, gathered from organizers' Instagram posts. Browse an agenda or a month calendar, filter by category, search, and open any event for its time, place, price and a link to the original Instagram post. Similar to a city what's-on listing or weekend guide.">
+<meta name="claude:search" content="A Cairo events guide that lists what is on today, this weekend and in the coming weeks, gathered from organizers' Instagram posts. Browse an agenda or a month calendar, filter by category, search, and open any event for its poster, time, place, price and a link to the original Instagram post. Events show as a grid of poster cards. Similar to a city what's-on listing or weekend guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}
 .now b{display:block;font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1}
 .now span{font-size:15px;font-weight:600}
 .sky{position:absolute;left:0;right:0;bottom:0;height:clamp(60px,9vw,104px);width:100%}
-@media(max-width:600px){.top .wrap{grid-template-columns:1fr}.now{text-align:left;display:flex;align-items:baseline;gap:10px}.now b{display:inline}}
+@media(max-width:600px){.top .wrap{grid-template-columns:1fr;gap:8px;padding-top:18px;padding-bottom:58px}.top h1{font-size:30px}.top p{font-size:15px}.now{text-align:left;display:flex;align-items:baseline;gap:10px}.now b{display:inline;font-size:36px}.sky{height:52px}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -83,8 +83,10 @@ button,input{font:inherit;color:inherit}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:light-dark(#1c1408,#14100b)}
 .chip[aria-pressed=true] i{background:light-dark(#1c1408,#14100b)}
+.chip[data-g=""][aria-pressed=true]{color:var(--bg)}
 .free{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;min-height:44px;cursor:pointer}
 .free input{width:20px;height:20px;accent-color:var(--nile)}
+@media(max-width:700px){.bar{position:static;backdrop-filter:none}.bar .wrap{gap:8px;padding-block:10px 6px}.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;min-height:38px;padding:0 12px;font-size:15px}.srch{min-height:44px;flex:1 1 160px}.free{min-height:36px}.chips{padding-bottom:10px}.chip{min-height:36px;font-size:14px}}
 </style>
 <nav class="bar" aria-label="Filters">
   <div class="wrap">
@@ -110,22 +112,27 @@ main{padding-block:24px 56px}
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:12px}
 .hd h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
 .hd small{color:var(--mute);font-size:15px}
-.day{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 24px;border-top:2px solid var(--ink);padding-top:14px;margin-top:22px}
-.dl{position:sticky;top:132px;align-self:start}
-.dl b{display:block;font-size:44px;font-weight:800;line-height:1}
-.dl span{font-weight:700;color:var(--mute);font-size:15px}
-.dl em{display:inline-block;font-style:normal;background:var(--nile);color:var(--bg);border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin-top:6px}
-.ev{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 16px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 4px;cursor:pointer;border-radius:8px}
-.ev:hover{background:var(--card)}
-.tm{font-weight:700;font-size:15px;white-space:nowrap;color:var(--mute);padding-top:2px}
-.ti{font-weight:700;font-size:18px;line-height:1.25}
-.mt{grid-column:2;color:var(--mute);font-size:15px}
-.pl{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 30%,var(--bg));white-space:nowrap}
+.day{margin-top:28px}
+.dl{display:flex;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:10px;margin-bottom:14px}
+.dl b{font-size:40px;font-weight:800;line-height:1}
+.dl span{font-weight:700;color:var(--mute);font-size:16px}
+.dl em{font-style:normal;background:var(--nile);color:var(--bg);border-radius:6px;padding:0 8px;font-size:13px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 18px}
+.ev{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:inherit}
+.ph{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--c) 40%,var(--bg));box-shadow:0 1px 0 var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.ev:hover .ph img,.ev:focus-visible .ph img{transform:scale(1.04)}
+.fbk{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;font-weight:800;font-size:22px;line-height:1.1;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c));color:#1c1408}
+.tm{position:absolute;left:8px;top:8px;background:rgb(20 14 6/.78);color:#fff;border-radius:8px;padding:2px 8px;font-weight:700;font-size:13px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.ph .fb{position:absolute;right:8px;top:8px;background:#fff;color:#1d4ed8;border-radius:8px;padding:2px 8px}
+.ti{font-weight:700;font-size:17px;line-height:1.25}
+.mt{color:var(--mute);font-size:14px;line-height:1.35}
+.pl{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 30%,var(--bg));white-space:nowrap;align-self:flex-start}
 .pl i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .fb{font-size:13px;font-weight:700;color:var(--nile);white-space:nowrap}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mute);margin-top:20px}
 .empty button{margin-top:12px;border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 18px;min-height:44px;font-weight:700;cursor:pointer}
-@media(max-width:700px){.day{grid-template-columns:1fr}.dl{position:static;display:flex;gap:10px;align-items:baseline;margin-bottom:4px}.dl b{font-size:32px}.ev{grid-template-columns:72px minmax(0,1fr)}.ev .pl{grid-column:2;justify-self:start}}
+@media(max-width:700px){.dl b{font-size:30px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.ph{border-radius:12px}.ti{font-size:15px}.mt{font-size:13px}.pl{font-size:12px;padding:1px 8px}.fbk{font-size:17px;padding:10px}}
 </style>
 <style>
 .mh{display:flex;align-items:center;gap:10px}
@@ -152,6 +159,9 @@ main{padding-block:24px 56px}
 <style>
 dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
 dialog::backdrop{background:rgb(20 14 6/.55)}
+dialog{max-height:calc(100dvh - 32px);overflow:auto}
+.dimg{background:#140e06;display:flex;justify-content:center}
+.dimg img{display:block;max-width:100%;max-height:min(60dvh,560px);object-fit:contain}
 .dh{background:var(--c);padding:22px 24px 18px;color:light-dark(#1c1408,#14100b)}
 .dh h3{font-size:clamp(24px,4vw,30px);font-weight:800;margin-top:6px}
 .db{padding:18px 24px 24px;display:grid;gap:12px}
@@ -164,7 +174,7 @@ dialog::backdrop{background:rgb(20 14 6/.55)}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.55);font-size:22px;cursor:pointer;color:#1c1408}
 @media(max-width:480px){.row{grid-template-columns:1fr;gap:0}}
 </style>
-<dialog id="dlg" aria-labelledby="dT"><div style="position:relative"><button class="x" id="dx" aria-label="Close">×</button><div class="dh" id="dH"></div><div class="db" id="dB"></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dT"><div style="position:relative"><button class="x" id="dx" aria-label="Close">×</button><div class="dimg" id="dI"></div><div class="dh" id="dH"></div><div class="db" id="dB"></div></div></dialog>
 
 <style>
 footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute);font-size:15px}
@@ -172,13 +182,14 @@ footer p{margin:4px 0;max-width:80ch}
 </style>
 <footer class="wrap">
   <p><b style="color:var(--ink)">What to do in Cairo today</b> lists events, trips and retreats announced on Instagram by 210 Cairo organizers. Posts were collected on 7 December 2026.</p>
-  <p>Times, prices and bookings come from each organizer's post and can change. Open the post and check with the organizer before you go. Weekends here are Friday and Saturday.</p>
+  <p>Times, prices and bookings come from each organizer's post and can change. Open the post and check with the organizer before you go. Weekends here are Friday and Saturday. Event images belong to their organizers and link back to the original posts.</p>
 </footer>
 
 <script>
 {
 const G={music:['Music','#e8578c'],stage:['Film, theatre & comedy','#9b6cf0'],social:['Social & parties','#f08a2c'],learn:['Workshops & classes','#e9c21f'],well:['Wellness & retreats','#3fb37a'],out:['Trips & outdoors','#25a7c2'],mkt:['Markets & culture','#d2682f'],misc:['Deadlines','#8c8c8c']};
 const IG='https://www.instagram.com/p/';
+const IMG=new Set(["DgEu8IXh_h4", "DgFQbYIMOx5", "DgFZVHatcP4", "DgGBcCGh0yw", "DgIXG_VoD-N", "DgIqZsRjX3I", "DgNX0p1Baew", "DgNl1y4D9kH", "DgSU69jDb0S", "DgSa0qADIVo", "DgSx2iBkbY6", "DgUYRU8jhFP", "DgVHPh5tT3a", "DgVaxglIHc6", "DgVlj2IFb4l", "DgVtgNaouTs", "DgWy9VkhXyQ", "DgX7knJNSL2", "DgX7xCyxopU", "DgXjU5RItgz", "DgZxT9eMXMO", "DgZzsVfosHH", "Dga0UJyiKAk", "DgaEMEThOAa", "DgaYTZVtQZN", "DgabwLpxWef", "Dgc2wjYNbLb", "Dgc7wRHsOyn", "Dgc80GAIGhe", "DgcV_l7F2XJ", "Dgcdijrgg80", "DgcqQzZI3d5", "DgdEMO8K_zK", "DgdkEvtgnP6", "DgfTueOiOY1", "Dgh7WexEaEL", "DghbEyTgGOK", "Dghd8HAsBMi", "DghgbrzFxZB", "Dgi504txCb0", "DgiIgg_K-ol", "DgimnPFCtz5", "DgjgWufpfi-", "DgkOEP3ohtv", "DgkRjwvtE-3", "DgkSk0_tJ56", "DgkThGAKAQo", "DgkqNEEBUJf", "DgkttidxZRG", "Dgku_WeoKnY", "DgkvHZciG7-", "DglLh9HCyV1", "Dgm0-pPAgf_", "Dgm5U9dkY9z", "Dgm7vWSCPOq", "Dgm8d4bl7PO", "Dgm90raod5K", "Dgm9J3rOawY", "Dgm9i21MmRe", "DgmlQiRtVVm", "DgmyzJKsfzS", "DgnD2H-sM0C", "DgnJ0eUiDvi", "DgnJDnsgguK", "DgnQIVtCATZ", "DgnQS6YG4iL", "DgnV2DNjRKC", "DgnVPgyI1wL", "DgnaZyLiEbQ", "Dgnjhk7DW7-", "DgnjnhjiPfQ", "DgnnAI1MtK2", "DgntoawsXlb", "Dgo2WqgsMAd", "Dgo_Z3JgGmO", "DgpD1jeoZI_", "DgpGXM-NjVy"]);
 // d start, e end (inclusive), ds specific dates, t time, n name, g group, h handle, o other organizer, w where, p price/booking, u post id, x note, f free
 const E=[
 {d:'2026-12-07',t:'4:30 PM',n:'Pere Portabella: Nocturno 29 + La Tempesta',g:'stage',h:'cimatheque',w:'Cimatheque, Downtown',p:'Free, register via bio link',u:'Dgo_Z3JgGmO',f:1,x:'Archive exhibition open 4 to 8 PM. Part of the Panorama of the European Film.'},
@@ -293,15 +304,17 @@ function range(){let a=today,b=today;
   return[a,b]}
 const label={today:'Today',tomorrow:'Tomorrow',weekend:'This weekend',week:'Next 7 days',all:'Everything coming up'};
 const pill=e=>`<span class="pl" style="--c:${G[e.g][1]}"><i></i>${esc(G[e.g][0])}</span>`;
+const pic=e=>IMG.has(e.u)?`<img src="img/${esc(e.u)}.jpg" alt="" loading="lazy" decoding="async">`:`<span class="fbk">${esc(e.n)}</span>`;
 const row=(e,k)=>{const multi=e.days.length>1&&!e.ds;const t=multi?(k===e.days[0]?e.t:'Until '+fmt(P(e.days.at(-1)))):e.t;
-  return `<button class="ev" data-i="${e.i}"><span class="tm">${esc(t)}</span><span class="ti">${esc(e.n)}</span>${pill(e)}<span class="mt">${esc(e.w)}${e.f?' · <span class="fb">Free</span>':''}</span></button>`};
+  return `<button class="ev" data-i="${e.i}" style="--c:${G[e.g][1]}"><span class="ph">${pic(e)}<span class="tm">${esc(t)}</span>${e.f?'<span class="fb">Free</span>':''}</span>${pill(e)}<span class="ti">${esc(e.n)}</span><span class="mt">${esc(e.w)}</span></button>`};
+const grid=(l,k)=>`<div class="cards">${l.map(e=>row(e,k)).join('')}</div>`;
 function chips(){const n={};E.forEach(e=>{if(e.days.some(d=>d>=TK))n[e.g]=(n[e.g]||0)+1});
   $('#chips').innerHTML=`<button class="chip" data-g="" style="--c:var(--ink)" aria-pressed="${!S.g.size}">All</button>`+Object.entries(G).filter(([k])=>n[k]).map(([k,[l,c]])=>`<button class="chip" data-g="${k}" style="--c:${c}" aria-pressed="${S.g.has(k)}"><i></i>${esc(l)} <span style="opacity:.7">${n[k]}</span></button>`).join('')}
 function agenda(){const[a,b]=range();let html='',shown=new Set(),total=0;
   for(let x=a;x<=b;x=add(x,1)){const k=K(x);let list=on(k).filter(e=>S.r==='all'||S.r==='week'?!shown.has(e.i):true);
     list.forEach(e=>shown.add(e.i));if(!list.length)continue;total+=list.length;
     list.sort((p,q)=>(p.days.length>1)-(q.days.length>1));
-    html+=`<section class="day"><div class="dl"><b>${x.getDate()}</b><span>${WD[x.getDay()]} · ${MO[x.getMonth()].slice(0,3)}</span>${k===TK?'<br><em>Today</em>':''}</div><div>${list.map(e=>row(e,k)).join('')}</div></section>`}
+    html+=`<section class="day"><div class="dl"><b>${x.getDate()}</b><span>${WD[x.getDay()]} · ${MO[x.getMonth()].slice(0,3)}</span>${k===TK?'<em>Today</em>':''}</div>${grid(list,k)}</section>`}
   const span=a.getTime()===b.getTime()?fmt(a):fmt(a)+' – '+fmt(b);
   $('#main').innerHTML=`<div class="hd"><h2>${label[S.r]}</h2><small>${span} · ${total} ${total===1?'listing':'listings'}</small></div>`+(html||`<div class="empty"><p>Nothing matches ${S.r==='today'?'today':'in this range'}${S.q||S.g.size||S.f?' with these filters':''}.</p><button data-jump="${S.r==='all'?'clear':'all'}">${S.r==='all'?'Clear filters':'Show everything coming up'}</button></div>`)}
 function month(){const y=S.m.getFullYear(),m=S.m.getMonth(),first=new Date(y,m,1),start=add(first,-first.getDay());
@@ -310,7 +323,7 @@ function month(){const y=S.m.getFullYear(),m=S.m.getMonth(),first=new Date(y,m,1
   for(let i=0;i<42;i++){const x=add(start,i),k=K(x);if(i>=35&&x.getMonth()!==m)break;const list=on(k),we=x.getDay()>=5;
     cells+=`<button class="cell${x.getMonth()!==m?' out':''}${we?' we':''}${k===TK?' td':''}${k===S.sel?' sel':''}${k<TK?' past':''}" data-k="${k}" aria-label="${fmt(x)}, ${list.length} listings"><span class="n"><b>${x.getDate()}</b>${list.length?`<span style="color:var(--mute)">${list.length}</span>`:''}</span>${list.slice(0,3).map(e=>`<span class="p" style="--c:${G[e.g][1]}">${esc(e.n)}</span>`).join('')}${list.length>3?`<span class="more">+${list.length-3} more</span>`:''}<span class="dots">${list.slice(0,8).map(e=>`<i style="--c:${G[e.g][1]}"></i>`).join('')}</span></button>`}
   const sd=P(S.sel),dl=on(S.sel);
-  $('#main').innerHTML=`<div class="hd"><div class="mh"><button id="pm" aria-label="Previous month" ${S.m<=minM?'disabled':''}>‹</button><h2>${MO[m]} ${y}</h2><button id="nm" aria-label="Next month" ${S.m>=maxM?'disabled':''}>›</button></div><small>Fri & Sat shaded as the weekend</small></div><div class="grid">${WD.map((w,i)=>`<div class="wd${i>=5?' we':''}">${w}</div>`).join('')}${cells}</div><section class="day dlist"><div class="dl"><b>${sd.getDate()}</b><span>${WD[sd.getDay()]} · ${MO[sd.getMonth()].slice(0,3)}</span>${S.sel===TK?'<br><em>Today</em>':''}</div><div>${dl.length?dl.map(e=>row(e,S.sel)).join(''):'<p style="color:var(--mute);margin:8px 0">Nothing listed on this day. Pick another date.</p>'}</div></section>`}
+  $('#main').innerHTML=`<div class="hd"><div class="mh"><button id="pm" aria-label="Previous month" ${S.m<=minM?'disabled':''}>‹</button><h2>${MO[m]} ${y}</h2><button id="nm" aria-label="Next month" ${S.m>=maxM?'disabled':''}>›</button></div><small>Fri & Sat shaded as the weekend</small></div><div class="grid">${WD.map((w,i)=>`<div class="wd${i>=5?' we':''}">${w}</div>`).join('')}${cells}</div><section class="day dlist"><div class="dl"><b>${sd.getDate()}</b><span>${WD[sd.getDay()]} · ${MO[sd.getMonth()].slice(0,3)}</span>${S.sel===TK?'<em>Today</em>':''}</div>${dl.length?grid(dl,S.sel):'<p style="color:var(--mute);margin:8px 0">Nothing listed on this day. Pick another date.</p>'}</section>`}
 function render(){document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',S.v==='agenda'&&b.dataset.r===S.r));
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v));
   $('#fr').checked=S.f;chips();(S.v==='agenda'?agenda:month)();
@@ -320,6 +333,7 @@ function gcal(e){const a=e.days[0].replace(/-/g,''),b=K(add(P(e.days.at(-1)),1))
 function open(i){const e=E[i],c=G[e.g][1];const dlg=$('#dlg');dlg.style.setProperty('--c',c);
   const when=e.ds?e.ds.map(d=>fmt(P(d))).join(', '):e.days.length>1?fmt(P(e.days[0]))+' – '+fmt(P(e.days.at(-1))):fmt(P(e.days[0]));
   const org=e.h?`<a href="https://www.instagram.com/${esc(e.h)}/" target="_blank" rel="noopener">@${esc(e.h)}</a>`:esc(e.o);
+  $('#dI').innerHTML=IMG.has(e.u)?`<img src="img/${esc(e.u)}.jpg" alt="Instagram post image for ${esc(e.n)}">`:'';
   $('#dH').innerHTML=`<span class="pl" style="background:rgb(255 255 255/.6)"><i style="background:#1c1408"></i>${esc(G[e.g][0])}</span><h3 id="dT">${esc(e.n)}</h3>`;
   $('#dB').innerHTML=`<div class="row"><span>When</span><div><b>${esc(when)}</b><br>${esc(e.t)}</div></div><div class="row"><span>Where</span><div>${esc(e.w)}</div></div><div class="row"><span>Price / booking</span><div>${esc(e.p)}${e.f?' <span class="fb">· Free</span>':''}</div></div><div class="row"><span>Organizer</span><div>${org}</div></div>${e.x?`<div class="note">${esc(e.x)}</div>`:''}<div class="acts"><a class="btn pri" href="${IG}${esc(e.u)}/" target="_blank" rel="noopener">Open Instagram post ↗</a><a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="btn" id="cp">Copy link</button></div>`;
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(IG+e.u+'/');$('#cp').textContent='Copied'}catch(_){$('#cp').textContent=IG+e.u+'/'}};
