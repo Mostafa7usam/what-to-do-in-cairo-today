@@ -1,4 +1,4 @@
-# What to do in Cairo today
+# What's On Cairo
 
 A one-page guide to events, trips and retreats in and around Cairo. You can see what's on today, tomorrow, this weekend (Friday and Saturday) or further ahead, as an agenda or a month calendar. Every event opens a card with its time, place, price and booking details, plus a link to the original Instagram post.
 

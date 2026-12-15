@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What to do in Cairo today</title>
-<meta name="claude:search" content="A Cairo events guide that lists what is on today, this weekend and in the coming weeks, gathered from organizers' Instagram posts. Browse an agenda or a month calendar, filter by category, search, and open any event for its poster, time, place, price and a link to the original Instagram post. Events show as a grid of poster cards. Similar to a city what's-on listing or weekend guide.">
+<title>What’s On Cairo: events, trips and retreats</title>
+<meta name="description" content="What’s on in Cairo today, this weekend and in the coming weeks: events, trips and retreats gathered from organizers' Instagram posts.">
+<meta property="og:site_name" content="What’s On Cairo">
+<meta property="og:title" content="What’s On Cairo">
+<meta property="og:description" content="Events, trips and retreats in and around Cairo: today, this weekend and in the coming weeks.">
+<meta name="claude:search" content="What’s On Cairo, a Cairo events guide that lists what is on today, this weekend and in the coming weeks, gathered from organizers' Instagram posts. Browse an agenda or a month calendar, filter by category, search, and open any event for its poster, time, place, price and a link to the original Instagram post. Events show as a grid of poster cards. Similar to a city what's-on listing or weekend guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,6 +37,7 @@ button,input{font:inherit;color:inherit}
 .top{background:var(--sun);position:relative;overflow:hidden}
 .top .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-top:clamp(22px,4vw,44px);padding-bottom:clamp(70px,9vw,110px)}
 .top h1{font-weight:800;font-size:clamp(34px,5.4vw,52px);color:light-dark(#1c1408,#fff3df)}
+.top h1 span{color:light-dark(#1d4ed8,#ffd27a)}
 .top p{margin:6px 0 0;color:light-dark(#3d2a0e,#f3dcb8);font-size:17px;max-width:60ch}
 .now{text-align:right;color:light-dark(#1c1408,#fff3df)}
 .now b{display:block;font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1}
@@ -43,7 +48,7 @@ button,input{font:inherit;color:inherit}
 <header class="top">
   <div class="wrap">
     <div>
-      <h1>What to do in Cairo today</h1>
+      <h1>What’s <span>On</span> Cairo</h1>
       <p id="sub">Events, trips and retreats from the people behind Cairo's best Instagram accounts.</p>
     </div>
     <div class="now" aria-live="polite"><b id="nowN">0</b><span id="nowL">things on today</span></div>
@@ -181,7 +186,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
 footer p{margin:4px 0;max-width:80ch}
 </style>
 <footer class="wrap">
-  <p><b style="color:var(--ink)">What to do in Cairo today</b> lists events, trips and retreats announced on Instagram by 210 Cairo organizers. Posts were collected on 7 December 2026.</p>
+  <p><b style="color:var(--ink)">What’s On Cairo</b> lists events, trips and retreats announced on Instagram by 210 Cairo organizers. Posts were collected on 7 December 2026.</p>
   <p>Times, prices and bookings come from each organizer's post and can change. Open the post and check with the organizer before you go. Weekends here are Friday and Saturday. Event images belong to their organizers and link back to the original posts.</p>
 </footer>
 
