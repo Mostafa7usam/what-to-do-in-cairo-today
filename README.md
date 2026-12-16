@@ -4,7 +4,7 @@ A one-page guide to events, trips and retreats in and around Cairo. You can see 
 
 ## Where the events come from
 
-The listings come from the public Instagram posts of about 210 Cairo event organizers, venues and trip operators. Posts are collected with the Apify Instagram Post Scraper, and the ones that announce a dated event are kept. The current list was collected on 7 December 2026.
+The listings come from the public Instagram posts of about 260 event organizers, venues and trip operators. Posts are collected with the Apify Instagram Post Scraper, and the ones that announce a dated event are kept. The current list was collected on 16 December 2026.
 
 Times, prices and bookings come from each organizer's post and can change. Check the post before you go.
 
