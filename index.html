@@ -39,6 +39,7 @@ svg{flex:none}
 .logo span{display:inline-block;width:.58em;height:.58em;border:.135em solid var(--page);border-radius:50%;background:var(--gold);margin-left:.05em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 28px;background:var(--brown);color:#fff;border-radius:16px;font-weight:600;font-size:18px;text-decoration:none;text-align:center}
 .btn.gold{background:var(--gold);color:var(--ink)}
+.btn.line{background:none;color:var(--ink);border:2px solid var(--ink)}
 .btn:hover{text-decoration:underline}
 
 .hero{background:var(--brown);color:var(--cream)}
@@ -71,11 +72,13 @@ main{padding-block:28px 72px}
 .hd h2,.mo h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:700}
 .sec{margin-top:72px}
 .sec:first-child{margin-top:0}
-.cards{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:36px 20px}
+.cards{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 20px}
 .ev{display:flex;flex-direction:column;justify-content:flex-start;width:100%}
-.pic{position:relative;display:block;height:210px;border-radius:22px;overflow:hidden;width:100%}
+.pic{position:relative;display:block;aspect-ratio:4/5;background:var(--sand);border-radius:22px;overflow:hidden;width:100%}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tag{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr{position:absolute;left:12px;bottom:12px;background:var(--gold);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
 .tx{display:block}
 .nm{display:block;padding-top:14px;font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
 .pl{display:block;padding-top:6px}
@@ -172,8 +175,9 @@ body:has(dialog[open]){overflow:hidden}
   .sec{margin-top:36px}
   .cards{display:block;margin-top:0}
   .ev{flex-direction:row;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-  .pic{flex:0 0 92px;height:92px;border-radius:16px}
+  .pic{flex:0 0 92px;height:115px;border-radius:16px}
   .tag,.ct{display:none}
+  .fr{left:6px;bottom:6px;padding:2px 8px;border-radius:8px;font-size:13px}
   .nm{padding:0;font-size:18px;letter-spacing:0}
   .pl{padding:0;font-size:15px}
   .tl{display:block;font-size:15px;font-weight:600}
@@ -469,8 +473,10 @@ const SH={
  misc:(m,a)=>`<path d="M150 -10V230" stroke="${m}" stroke-width="22"/><circle cx="150" cy="120" r="52" fill="${a}" stroke="${m}" stroke-width="22"/>`};
 const art=(e,p)=>{const c=C[p%4];return `<svg class="art" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:${c[0]}">${SH[e.g](c[1],c[2])}</svg>`};
 
+// The post's own image; the drawing only stands in when a post has none saved
+const pic=(e,p)=>IMG.has(e.u)?`<img src="img/${esc(e.u)}.jpg" alt="" loading="lazy" decoding="async">`:art(e,p);
 const when=(e,k)=>e.span&&k!==e.days[0]?'Until '+fmt(P(e.days.at(-1))):to(e.t);
-const card=(e,k,p)=>{const w=esc(when(e,k));return `<button class="ev" data-i="${e.i}" data-p="${p}"><span class="pic">${art(e,p)}<span class="tag">${w}</span></span><span class="tx"><span class="nm">${esc(e.n)}</span><span class="pl">${esc(e.w)}</span><span class="tl">${w}</span><span class="ct">${esc(G[e.g])}${e.f?', free':''}</span></span></button>`};
+const card=(e,k,p)=>{const w=esc(when(e,k));return `<button class="ev" data-i="${e.i}" data-p="${p}"><span class="pic">${pic(e,p)}<span class="tag">${w}</span>${e.f?'<span class="fr">Free</span>':''}</span><span class="tx"><span class="nm">${esc(e.n)}</span><span class="pl">${esc(e.w)}</span><span class="tl">${w}</span><span class="ct">${esc(G[e.g])}</span></span></button>`};
 const cards=(l,k)=>`<div class="cards">${l.map((e,p)=>card(e,k,p+Math.floor(p/4))).join('')}</div>`;
 const brief=e=>e.f?'Free':/members only/i.test(e.p)?'Members only':/^tickets at/i.test(e.p)?'Tickets online':e.p.length<=16&&e.p!=='See post'?e.p:'';
 const runs=l=>`<section class="sec"><div class="hd"><h2>No rush, still running</h2></div><div class="runs">${l.sort((a,b)=>a.days.at(-1)<b.days.at(-1)?-1:1).map((e,p)=>`<button class="run" data-i="${e.i}" data-p="${p}"><span class="ru">Until ${fmt(P(e.days.at(-1)))}</span><span class="rn">${esc(e.n)}</span><span>${esc(e.w)}</span><span class="rp">${esc(brief(e))}</span></button>`).join('')}</div></section>`;
@@ -486,7 +492,7 @@ function chips(){const n={};E.forEach(e=>{if(e.days.some(d=>d>=TK))n[e.g]=(n[e.g
   $('#chips').innerHTML=`<button data-g="" aria-pressed="${!S.g.size}">All</button>`+Object.keys(G).filter(k=>n[k]).map(k=>`<button data-g="${k}" aria-pressed="${S.g.has(k)}">${esc(G[k])} ${n[k]}</button>`).join('')}
 const none=()=>`<div class="none"><p>${S.q||S.g.size||S.f?'Nothing matches these filters.':'Nothing listed here yet.'}</p><button class="btn" data-jump="${S.q||S.g.size||S.f?'clear':'all'}">${S.q||S.g.size||S.f?'Clear filters':'Show everything coming up'}</button></div>`;
 function agenda(){const[a,b]=range();let html='';
-  if(S.r==='today'||S.r==='tomorrow'){const k=K(a),l=on(k),c=l.filter(e=>!e.run),r=l.filter(e=>e.run),cap=phone.matches?6:8;
+  if(S.r==='today'||S.r==='tomorrow'){const k=K(a),l=on(k),c=l.filter(e=>!e.run),r=l.filter(e=>e.run),cap=phone.matches?6:10;
     const cut=!S.all&&c.length>cap;
     html=`<section class="sec"><div class="hd day0"><h2>Happening ${S.r}</h2><span>${fmt(a)}</span></div>${l.length?(c.length?cards(cut?c.slice(0,cap):c,k):''):none()}${cut?`<div class="more"><button class="btn" data-all="1">${phone.matches?'See':'Show'} all ${c.length}${phone.matches?down:''}</button></div>`:''}</section>${r.length?runs(r):''}`}
   else{const seen=new Set(),run=[];
@@ -525,7 +531,8 @@ function open(i,p){const e=E[i],pic=IMG.has(e.u);
   const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
   $('#dP').className='dp'+(pic?' photo':'');
   $('#dP').innerHTML=pic?`<img src="img/${esc(e.u)}.jpg" alt="Poster for ${esc(e.n)}">`:art(e,p);
-  $('#dB').innerHTML=`<span class="ca">${esc(G[e.g])}</span><h2 id="dT">${esc(e.n)}</h2><dl>${row('When',esc(d)+'<br>'+esc(to(e.t)))}${row('Where',esc(e.w))}${row('Price',esc(e.p))}${row('By',by)}${e.x?row('Note',esc(e.x)):''}</dl><div class="acts"><p>Details can change. Check the post before you go.</p><a class="btn" href="${IG}${esc(e.u)}/" target="_blank" rel="noopener">Open the post${e.f?'':' to book'}</a><a class="btn gold" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a></div>`;
+  $('#dB').innerHTML=`<span class="ca">${esc(G[e.g])}</span><h2 id="dT">${esc(e.n)}</h2><dl>${row('When',esc(d)+'<br>'+esc(to(e.t)))}${row('Where',esc(e.w))}${row('Price',esc(e.p))}${row('By',by)}${e.x?row('Note',esc(e.x)):''}</dl><div class="acts"><p>Details can change. Check the post before you go.</p><a class="btn" href="${IG}${esc(e.u)}/" target="_blank" rel="noopener">Open the post${e.f?'':' to book'}</a><a class="btn gold" href="${esc(gcal(e))}" target="_blank" rel="noopener">Add to calendar</a><button class="btn line" id="cp">Copy link</button></div>`;
+  $('#cp').onclick=async()=>{const u=IG+e.u+'/';try{await navigator.clipboard.writeText(u);$('#cp').textContent='Copied'}catch(_){$('#cp').textContent=u}};
   $('#dlg').showModal();$('#dlg').scrollTop=0}
 const go=h=>{S.all=false;history.replaceState(null,'','#'+h);render()};
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const D=t.dataset;
@@ -534,7 +541,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
   else if(D.g!==undefined){if(!D.g)S.g.clear();else S.g.has(D.g)?S.g.delete(D.g):S.g.add(D.g);S.all=false;save();render()}
   else if(D.k){S.sel=D.k;S.all=false;render();if(phone.matches)$('#panel').scrollIntoView({block:'nearest'});$(`[data-k="${D.k}"]`)?.focus({preventScroll:true})}
   else if(D.i)open(+D.i,+D.p)
-  else if(D.all){const n=document.querySelectorAll('#main [data-i]').length;S.all=true;render();document.querySelectorAll('.ev,.pe')[S.v==='month'?5:phone.matches?6:8]?.focus({preventScroll:true})}
+  else if(D.all){const n=document.querySelectorAll('#main [data-i]').length;S.all=true;render();document.querySelectorAll('.ev,.pe')[S.v==='month'?5:phone.matches?6:10]?.focus({preventScroll:true})}
   else if(D.go){S.r=D.go;S.v='agenda';go(S.r);scrollTo(0,0)}
   else if(D.jump){if(D.jump==='clear'){S.g.clear();S.q='';S.f=false;$('#q').value='';save();render()}else{S.r='all';go('all')}}
   else if(t.id==='fb')t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true')
