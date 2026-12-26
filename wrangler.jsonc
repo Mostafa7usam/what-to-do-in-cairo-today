@@ -1,0 +1,11 @@
+{
+  // Serves this repo at waggado.app/events. The shoe site keeps the rest of
+  // waggado.app from its own repo and its own Worker.
+  "name": "waggado-events",
+  "compatibility_date": "2026-12-01",
+  // Cloudflare looks files up by the full URL path, so everything goes under dist/events
+  "build": { "command": "sh build.sh" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "waggado.app/events*", "zone_name": "waggado.app" }],
+  "workers_dev": false
+}
